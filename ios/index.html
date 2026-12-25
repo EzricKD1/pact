@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+    <title>Pact</title>
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/pact/ios/favicon.ico"/><meta name="robots" content="noindex">
+    <meta name="description" content="Pact pour iPhone. Rien à télécharger.">
+    <meta property="og:title" content="1 pompe le 1er janvier. 365 le 31 décembre.">
+    <meta property="og:description" content="Pact pour iPhone : ouvre le lien dans Safari, rien à télécharger.">
+    <meta property="og:image" content="https://ezrickd1.github.io/pact/card.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Pact">
+    <link rel="apple-touch-icon" href="/pact/ios/icon.png">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+  </head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  
+<!-- Put into the web version's page by dev/site.mts. On an iPhone it explains how to keep Pact on the home screen; opened from there, the app starts at once. -->
+<style>
+@font-face{font-family:Wide;src:url(../ArchivoWide-ExtraBold.ttf);font-display:swap}
+@font-face{font-family:Semi;src:url(../ArchivoSemiWide-Bold.ttf);font-display:swap}
+@font-face{font-family:GeistGuide;src:url(../Geist_400Regular.ttf);font-display:swap}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;overscroll-behavior:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+#guide{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#000;color:#fff;font:17px/1.45 GeistGuide,system-ui,sans-serif;padding:max(22px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));z-index:9;--step:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
+#guide[hidden],#guide [hidden]{display:none!important}
+#guide *{box-sizing:border-box;margin:0;padding:0}
+#guide>div{max-width:480px;margin:0 auto}
+#guide .logo{display:flex;align-items:flex-end;gap:11px;font:23px/1 Semi,sans-serif;margin-bottom:28px}
+#guide .logo svg{height:28px;width:auto}
+#guide h1{font:400 clamp(29px,9.2vw,44px)/1.02 Wide,Impact,sans-serif;letter-spacing:-.03em}
+#guide h2{font:400 19px/1.25 Semi,sans-serif}
+#guide p{color:#ffffffb8}
+#guide ol{list-style:none;display:grid;gap:12px;margin:26px 0}
+#guide li{display:grid;grid-template-columns:1fr 60px;gap:14px;align-items:center;background:#222;padding:16px 16px 16px 20px;clip-path:var(--step)}
+#guide li p{font-size:15px;margin-top:3px}
+#guide li>svg,#guide li>i{justify-self:end}
+#guide .home{width:56px;height:56px;background:#000;display:grid;place-items:center;clip-path:var(--step)}
+#guide .home svg{width:38px;height:auto}
+#guide .btn{display:flex;width:100%;align-items:center;justify-content:center;min-height:58px;padding:12px 20px;border:0;background:#fff;color:#000;font:18px/1.2 Semi,sans-serif;clip-path:var(--step);cursor:pointer}
+#guide .plain{display:block;width:100%;background:none;border:0;color:#ffffffb8;font:16px/1.4 GeistGuide,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:16px;cursor:pointer}
+#guide .code{color:#fff;margin-top:14px}
+</style>
+<div id="guide" lang="fr" hidden><div>
+  <div class="logo"><svg viewBox="0 0 14 9" shape-rendering="crispEdges" aria-hidden="true"><rect x="11" y="0" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="12" y="0" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="13" y="0" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="11" y="1" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="12" y="1" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="13" y="1" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="8" y="2" width="1.02" height="1.02" fill="#fff"/><rect x="9" y="2" width="1.02" height="1.02" fill="#fff"/><rect x="10" y="2" width="1.02" height="1.02" fill="#fff"/><rect x="11" y="2" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="12" y="2" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="13" y="2" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="6" y="3" width="1.02" height="1.02" fill="#fff"/><rect x="7" y="3" width="1.02" height="1.02" fill="#fff"/><rect x="8" y="3" width="1.02" height="1.02" fill="#fff"/><rect x="9" y="3" width="1.02" height="1.02" fill="#fff"/><rect x="10" y="3" width="1.02" height="1.02" fill="#fff"/><rect x="11" y="3" width="1.02" height="1.02" fill="#fff"/><rect x="4" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="5" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="6" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="7" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="8" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="9" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="10" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="11" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="2" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="3" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="4" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="5" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="6" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="7" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="9" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="10" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="11" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="0" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="1" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="2" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="3" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="4" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="5" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="9" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="10" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="11" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="0" y="7" width="1.02" height="1.02" fill="#fff"/><rect x="1" y="7" width="1.02" height="1.02" fill="#fff"/><rect x="2" y="7" width="1.02" height="1.02" fill="#fff"/><rect x="3" y="7" width="1.02" height="1.02" fill="#fff"/><rect x="9" y="7" width="1.02" height="1.02" fill="#fff"/><rect x="10" y="7" width="1.02" height="1.02" fill="#fff"/><rect x="11" y="7" width="1.02" height="1.02" fill="#fff"/><rect x="0" y="8" width="1.02" height="1.02" fill="#fff"/><rect x="1" y="8" width="1.02" height="1.02" fill="#fff"/><rect x="9" y="8" width="1.02" height="1.02" fill="#fff"/><rect x="10" y="8" width="1.02" height="1.02" fill="#fff"/><rect x="11" y="8" width="1.02" height="1.02" fill="#fff"/><rect x="12" y="8" width="1.02" height="1.02" fill="#fff"/></svg><span>Pact</span></div>
+  <div id="inside" hidden>
+    <h1>Ouvre cette page dans Safari.</h1>
+    <p style="margin:14px 0 26px">Tu es dans le navigateur d’une autre appli. Copie le lien, ouvre Safari et colle-le en haut ou en bas de l’écran.</p>
+    <button class="btn" type="button" id="copy">Copier le lien</button>
+  </div>
+  <div id="add" hidden>
+    <h1>Mets Pact sur ton écran d’accueil.</h1>
+    <p style="margin-top:14px">Rien à télécharger. Ça s’ouvre comme une appli, en plein écran.</p>
+    <p class="code" id="mine" hidden>Ton invitation <b></b> t’attendra dedans.</p>
+    <ol>
+      <li><div><h2>Touche Partager</h2><p>C’est le carré avec une flèche. Tu ne le vois pas ? Touche d’abord les trois points.</p></div>
+        <svg width="40" height="48" viewBox="0 0 40 48" fill="none" stroke="#6f8cff" stroke-width="4" aria-hidden="true"><path d="M13 18H5v26h30V18h-8M20 31V5M11 13l9-9 9 9"/></svg></li>
+      <li><div><h2>Touche « Sur l’écran d’accueil »</h2><p>Descends dans la liste pour le trouver.</p></div>
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="4" aria-hidden="true"><path d="M4 4h32v32H4zM20 12v16M12 20h16"/></svg></li>
+      <li><div><h2>Touche « Ajouter »</h2><p>Laisse « Ouvrir comme app web » activé, s’il apparaît.</p></div>
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#55ff55" stroke-width="5" aria-hidden="true"><path d="M5 21l10 10L35 9"/></svg></li>
+      <li><div><h2>Ouvre Pact depuis ton écran d’accueil</h2><p>Crée ton compte là-bas, pas ici. L’appli est en anglais.</p></div>
+        <i class="home"><svg viewBox="0 0 14 9" shape-rendering="crispEdges" aria-hidden="true"><rect x="11" y="0" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="12" y="0" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="13" y="0" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="11" y="1" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="12" y="1" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="13" y="1" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="8" y="2" width="1.02" height="1.02" fill="#fff"/><rect x="9" y="2" width="1.02" height="1.02" fill="#fff"/><rect x="10" y="2" width="1.02" height="1.02" fill="#fff"/><rect x="11" y="2" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="12" y="2" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="13" y="2" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="6" y="3" width="1.02" height="1.02" fill="#fff"/><rect x="7" y="3" width="1.02" height="1.02" fill="#fff"/><rect x="8" y="3" width="1.02" height="1.02" fill="#fff"/><rect x="9" y="3" width="1.02" height="1.02" fill="#fff"/><rect x="10" y="3" width="1.02" height="1.02" fill="#fff"/><rect x="11" y="3" width="1.02" height="1.02" fill="#fff"/><rect x="4" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="5" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="6" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="7" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="8" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="9" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="10" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="11" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="2" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="3" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="4" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="5" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="6" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="7" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="9" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="10" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="11" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="0" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="1" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="2" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="3" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="4" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="5" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="9" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="10" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="11" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="0" y="7" width="1.02" height="1.02" fill="#fff"/><rect x="1" y="7" width="1.02" height="1.02" fill="#fff"/><rect x="2" y="7" width="1.02" height="1.02" fill="#fff"/><rect x="3" y="7" width="1.02" height="1.02" fill="#fff"/><rect x="9" y="7" width="1.02" height="1.02" fill="#fff"/><rect x="10" y="7" width="1.02" height="1.02" fill="#fff"/><rect x="11" y="7" width="1.02" height="1.02" fill="#fff"/><rect x="0" y="8" width="1.02" height="1.02" fill="#fff"/><rect x="1" y="8" width="1.02" height="1.02" fill="#fff"/><rect x="9" y="8" width="1.02" height="1.02" fill="#fff"/><rect x="10" y="8" width="1.02" height="1.02" fill="#fff"/><rect x="11" y="8" width="1.02" height="1.02" fill="#fff"/><rect x="12" y="8" width="1.02" height="1.02" fill="#fff"/></svg></i></li>
+    </ol>
+  </div>
+  <button class="plain" type="button" id="skip">Continuer ici, sans l’ajouter</button>
+</div></div>
+<script>
+{
+  const base = "/pact/ios/", ua = navigator.userAgent, $ = (id) => document.getElementById(id);
+  const store = (kind, key, value) => { try { return value === undefined ? self[kind].getItem(key) : self[kind].setItem(key, value); } catch { return null; } };
+  // a page deeper in the app, handed over by 404.html
+  const deep = store("sessionStorage", "pact-path");
+  if (deep) { sessionStorage.removeItem("pact-path"); if (deep.startsWith(base)) history.replaceState(null, "", deep); }
+  // ?ABCD2345: the invitation is part of the address, so the home screen keeps it
+  const code = location.pathname === base ? (location.search || location.hash).replace(/[^a-z0-9]/gi, "").toUpperCase() : "";
+  const invited = code.length === 8;
+  const app = () => {
+    // the icon keeps opening this address: the invitation is for the first time only
+    if (invited && store("localStorage", "pact-invited") !== code) { store("localStorage", "pact-invited", code); history.replaceState(null, "", `${base}join/${code}`); }
+    else if (location.pathname === base) history.replaceState(null, "", base);
+    $("guide").hidden = true;
+    for (const src of ["/pact/ios/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js","/pact/ios/_expo/static/js/web/__common-efb495f745dd226e9496918f19e0176a.js","/pact/ios/_expo/static/js/web/index-b51c4e38a519e76ee90db403a0980c79.js"]) { const s = document.createElement("script"); s.src = src; s.async = false; document.body.append(s); }
+  };
+  const apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const kept = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+  if (!apple || kept || deep || store("sessionStorage", "pact-here")) app();
+  else {
+    if (invited) { history.replaceState(null, "", `${base}?${code}`); $("mine").hidden = false; $("mine").querySelector("b").textContent = `${code.slice(0, 4)}-${code.slice(4)}`; }
+    $(/Instagram|FBAN|FBAV|FB_IAB|Snapchat|TikTok|musical_ly|BytedanceWebview|Discord/i.test(ua) ? "inside" : "add").hidden = false;
+    $("guide").hidden = false;
+    $("copy").onclick = (e) => navigator.clipboard.writeText(location.href).then(() => { e.target.textContent = "Lien copié"; }, () => { e.target.textContent = location.href; });
+    $("skip").onclick = () => { store("sessionStorage", "pact-here", "1"); app(); };
+  }
+}
+</script>
+</body>
+</html>
