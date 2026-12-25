@@ -43,20 +43,26 @@
     <div id="root"></div>
   
 <!-- Put into the web version's page by dev/site.mts. On an iPhone it explains how to keep Pact on the home screen; opened from there, the app starts at once. -->
+<style id="fonts">@font-face{font-family:"ArchivoWide-ExtraBold";src:url("/pact/ios/assets/site/fonts/ArchivoWide-ExtraBold.3c28a7aebb7adee7fc85d6d1a4d8d268.woff2");font-display:swap}@font-face{font-family:"ArchivoSemiWide-Bold";src:url("/pact/ios/assets/site/fonts/ArchivoSemiWide-Bold.4aae0508fc2651a8ac00b74709b49958.woff2");font-display:swap}@font-face{font-family:"Geist_400Regular";src:url("/pact/ios/assets/site/fonts/Geist_400Regular.18676323d6a00c98da2b8c0f4850f9bb.woff2");font-display:swap}@font-face{font-family:"Geist_500Medium";src:url("/pact/ios/assets/site/fonts/Geist_500Medium.64b118f4443ca0570f285d9f5d00110e.woff2");font-display:swap}@font-face{font-family:"Geist_600SemiBold";src:url("/pact/ios/assets/site/fonts/Geist_600SemiBold.79fa61a374e3d98dfb8f72bb126b5dc6.woff2");font-display:swap}</style>
 <style>
-@font-face{font-family:Wide;src:url(../ArchivoWide-ExtraBold.ttf);font-display:swap}
-@font-face{font-family:Semi;src:url(../ArchivoSemiWide-Bold.ttf);font-display:swap}
-@font-face{font-family:GeistGuide;src:url(../Geist_400Regular.ttf);font-display:swap}
+html{--paper:#fff;--ink:#000;--head:#c8102e;background:var(--paper)}
+html.night,#boot.night{--paper:#000;--ink:#fff;--head:#ff5a6a}
+#boot{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;padding:20px;z-index:8;background:var(--paper);color:var(--ink);font:17px/1.45 Geist_400Regular,system-ui,sans-serif;text-align:center}
+#boot svg{width:120px;height:auto;fill:var(--ink)}
+#boot path+path{fill:var(--head)}
+#boot p{max-width:300px;margin:26px 0 18px}
+#boot button{min-height:50px;padding:10px 26px;border:0;background:var(--ink);color:var(--paper);font:inherit;cursor:pointer}
+#boot[hidden],#boot [hidden]{display:none}
 body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;overscroll-behavior:none}
 input,textarea{-webkit-user-select:text;user-select:text}
-#guide{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#000;color:#fff;font:17px/1.45 GeistGuide,system-ui,sans-serif;padding:max(22px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));z-index:9;--step:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
+#guide{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#000;color:#fff;font:17px/1.45 Geist_400Regular,system-ui,sans-serif;padding:max(22px,env(safe-area-inset-top)) 20px max(28px,env(safe-area-inset-bottom));z-index:9;--step:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
 #guide[hidden],#guide [hidden]{display:none!important}
 #guide *{box-sizing:border-box;margin:0;padding:0}
 #guide>div{max-width:480px;margin:0 auto}
-#guide .logo{display:flex;align-items:flex-end;gap:11px;font:23px/1 Semi,sans-serif;margin-bottom:28px}
+#guide .logo{display:flex;align-items:flex-end;gap:11px;font:23px/1 ArchivoSemiWide-Bold,sans-serif;margin-bottom:28px}
 #guide .logo svg{height:28px;width:auto}
-#guide h1{font:400 clamp(29px,9.2vw,44px)/1.02 Wide,Impact,sans-serif;letter-spacing:-.03em}
-#guide h2{font:400 19px/1.25 Semi,sans-serif}
+#guide h1{font:400 clamp(29px,9.2vw,44px)/1.02 ArchivoWide-ExtraBold,Impact,sans-serif;letter-spacing:-.03em}
+#guide h2{font:400 19px/1.25 ArchivoSemiWide-Bold,sans-serif}
 #guide p{color:#ffffffb8}
 #guide ol{list-style:none;display:grid;gap:12px;margin:26px 0}
 #guide li{display:grid;grid-template-columns:1fr 60px;gap:14px;align-items:center;background:#222;padding:16px 16px 16px 20px;clip-path:var(--step)}
@@ -64,10 +70,12 @@ input,textarea{-webkit-user-select:text;user-select:text}
 #guide li>svg,#guide li>i{justify-self:end}
 #guide .home{width:56px;height:56px;background:#000;display:grid;place-items:center;clip-path:var(--step)}
 #guide .home svg{width:38px;height:auto}
-#guide .btn{display:flex;width:100%;align-items:center;justify-content:center;min-height:58px;padding:12px 20px;border:0;background:#fff;color:#000;font:18px/1.2 Semi,sans-serif;clip-path:var(--step);cursor:pointer}
-#guide .plain{display:block;width:100%;background:none;border:0;color:#ffffffb8;font:16px/1.4 GeistGuide,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:16px;cursor:pointer}
+#guide .btn{display:flex;width:100%;align-items:center;justify-content:center;min-height:58px;padding:12px 20px;border:0;background:#fff;color:#000;font:18px/1.2 ArchivoSemiWide-Bold,sans-serif;clip-path:var(--step);cursor:pointer}
+#guide .plain{display:block;width:100%;background:none;border:0;color:#ffffffb8;font:16px/1.4 Geist_400Regular,sans-serif;text-decoration:underline;text-underline-offset:3px;padding:16px;cursor:pointer}
 #guide .code{color:#fff;margin-top:14px}
 </style>
+<noscript><style>#boot{display:none}</style></noscript>
+<div id="boot"><svg viewBox="0 0 14 9" shape-rendering="crispEdges" aria-hidden="true"><path d="M8 2h3v1h-3zM6 3h6v1h-6zM4 4h8v1h-8zM2 5h6v1h-6zM9 5h3v1h-3zM0 6h6v1h-6zM9 6h3v1h-3zM0 7h4v1h-4zM9 7h3v1h-3zM0 8h2v1h-2zM9 8h4v1h-4z"/><path d="M11 0h3v1h-3zM11 1h3v1h-3zM11 2h3v1h-3z"/></svg><div id="stuck" lang="fr" hidden><p>Pact n’a pas pu se charger. Vérifie ta connexion.</p><button type="button">Réessayer</button></div></div>
 <div id="guide" lang="fr" hidden><div>
   <div class="logo"><svg viewBox="0 0 14 9" shape-rendering="crispEdges" aria-hidden="true"><rect x="11" y="0" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="12" y="0" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="13" y="0" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="11" y="1" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="12" y="1" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="13" y="1" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="8" y="2" width="1.02" height="1.02" fill="#fff"/><rect x="9" y="2" width="1.02" height="1.02" fill="#fff"/><rect x="10" y="2" width="1.02" height="1.02" fill="#fff"/><rect x="11" y="2" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="12" y="2" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="13" y="2" width="1.02" height="1.02" fill="#ff5a6a"/><rect x="6" y="3" width="1.02" height="1.02" fill="#fff"/><rect x="7" y="3" width="1.02" height="1.02" fill="#fff"/><rect x="8" y="3" width="1.02" height="1.02" fill="#fff"/><rect x="9" y="3" width="1.02" height="1.02" fill="#fff"/><rect x="10" y="3" width="1.02" height="1.02" fill="#fff"/><rect x="11" y="3" width="1.02" height="1.02" fill="#fff"/><rect x="4" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="5" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="6" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="7" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="8" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="9" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="10" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="11" y="4" width="1.02" height="1.02" fill="#fff"/><rect x="2" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="3" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="4" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="5" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="6" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="7" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="9" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="10" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="11" y="5" width="1.02" height="1.02" fill="#fff"/><rect x="0" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="1" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="2" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="3" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="4" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="5" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="9" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="10" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="11" y="6" width="1.02" height="1.02" fill="#fff"/><rect x="0" y="7" width="1.02" height="1.02" fill="#fff"/><rect x="1" y="7" width="1.02" height="1.02" fill="#fff"/><rect x="2" y="7" width="1.02" height="1.02" fill="#fff"/><rect x="3" y="7" width="1.02" height="1.02" fill="#fff"/><rect x="9" y="7" width="1.02" height="1.02" fill="#fff"/><rect x="10" y="7" width="1.02" height="1.02" fill="#fff"/><rect x="11" y="7" width="1.02" height="1.02" fill="#fff"/><rect x="0" y="8" width="1.02" height="1.02" fill="#fff"/><rect x="1" y="8" width="1.02" height="1.02" fill="#fff"/><rect x="9" y="8" width="1.02" height="1.02" fill="#fff"/><rect x="10" y="8" width="1.02" height="1.02" fill="#fff"/><rect x="11" y="8" width="1.02" height="1.02" fill="#fff"/><rect x="12" y="8" width="1.02" height="1.02" fill="#fff"/></svg><span>Pact</span></div>
   <div id="inside" hidden>
@@ -94,30 +102,92 @@ input,textarea{-webkit-user-select:text;user-select:text}
 </div></div>
 <script>
 {
+  // the name of this version: site/sw.js looks for it
+  const build = "b87af188cda9", start = {"scripts":["/pact/ios/_expo/static/js/web/index-7b82213c7248eb6ad5f28c64a94242f7.js"],"fonts":["ArchivoWide-ExtraBold","ArchivoSemiWide-Bold","Geist_400Regular","Geist_500Medium","Geist_600SemiBold"],"api":"https://bxtpvygbibehlxtdeavp.supabase.co","keep":true};
   const base = "/pact/ios/", ua = navigator.userAgent, $ = (id) => document.getElementById(id);
   const store = (kind, key, value) => { try { return value === undefined ? self[kind].getItem(key) : self[kind].setItem(key, value); } catch { return null; } };
-  // a page deeper in the app, handed over by 404.html
-  const deep = store("sessionStorage", "pact-path");
-  if (deep) { sessionStorage.removeItem("pact-path"); if (deep.startsWith(base)) history.replaceState(null, "", deep); }
+  // light or dark as chosen in the app, before anything shows
+  const chosen = /"theme":"(light|dark)"/.exec(store("localStorage", "pact-prefs") ?? "")?.[1];
+  const night = chosen ? chosen === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.classList.toggle("night", night);
+  if (chosen) for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.content = night ? "#000000" : "#ffffff";
+  // a page deeper in the app: handed over by 404.html, or opened as it is once sw.js is there
+  const handed = store("sessionStorage", "pact-path");
+  if (handed) { sessionStorage.removeItem("pact-path"); if (handed.startsWith(base)) history.replaceState(null, "", handed); }
+  const deep = handed || location.pathname !== base;
   // ?ABCD2345: the invitation is part of the address, so the home screen keeps it
-  const code = location.pathname === base ? (location.search || location.hash).replace(/[^a-z0-9]/gi, "").toUpperCase() : "";
+  const code = deep ? "" : (location.search || location.hash).replace(/[^a-z0-9]/gi, "").toUpperCase();
   const invited = code.length === 8;
+  const apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const kept = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+
+  let running = false;
   const app = () => {
+    running = true;
     // the icon keeps opening this address: the invitation is for the first time only
     if (invited && store("localStorage", "pact-invited") !== code) { store("localStorage", "pact-invited", code); history.replaceState(null, "", `${base}join/${code}`); }
     else if (location.pathname === base) history.replaceState(null, "", base);
     $("guide").hidden = true;
-    for (const src of ["/pact/ios/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js","/pact/ios/_expo/static/js/web/__common-527573e629a7ff60f6f59818e2b1bbf1.js","/pact/ios/_expo/static/js/web/index-2840a969944ee955e216f2581c2fd25c.js"]) { const s = document.createElement("script"); s.src = src; s.async = false; document.body.append(s); }
+    // the welcome that a newcomer gets next is black, in light mode too
+    $("boot").classList.toggle("night", night || (location.pathname === base && !store("localStorage", "pact-session")));
+    $("boot").hidden = false;
+    if (start.api) document.head.append(Object.assign(document.createElement("link"), { rel: "preconnect", href: start.api, crossOrigin: "anonymous" }));
+    const stuck = () => { $("stuck").hidden = false; };
+    for (const src of start.scripts) document.body.append(Object.assign(document.createElement("script"), { src, async: false, fetchPriority: "high", onerror: stuck }));
+    // expo-font looks for a style with this name: with the fonts already there, the first screen doesn't wait for them
+    Promise.all(start.fonts.map((name) => document.fonts.load(`1em "${name}"`))).then(() => { $("fonts").id = "expo-generated-fonts"; }, () => {});
+    // the logo stays until the app has something to show
+    const seen = new MutationObserver(() => {
+      if (!$("root").innerText.trim() && !$("root").querySelector("svg,img,input")) return;
+      seen.disconnect();
+      $("boot").remove();
+    });
+    seen.observe($("root"), { childList: true, subtree: true });
   };
-  const apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  const kept = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
+  $("stuck").querySelector("button").onclick = () => location.reload();
   if (!apple || kept || deep || store("sessionStorage", "pact-here")) app();
   else {
     if (invited) { history.replaceState(null, "", `${base}?${code}`); $("mine").hidden = false; $("mine").querySelector("b").textContent = `${code.slice(0, 4)}-${code.slice(4)}`; }
     $(/Instagram|FBAN|FBAV|FB_IAB|Snapchat|TikTok|musical_ly|BytedanceWebview|Discord/i.test(ua) ? "inside" : "add").hidden = false;
+    $("boot").hidden = true;
     $("guide").hidden = false;
     $("copy").onclick = (e) => navigator.clipboard.writeText(location.href).then(() => { e.target.textContent = "Lien copié"; }, () => { e.target.textContent = location.href; });
     $("skip").onclick = () => { store("sessionStorage", "pact-here", "1"); app(); };
+  }
+
+  // Kept on the phone from the first visit: see sw.js.
+  const worker = navigator.serviceWorker;
+  if (worker && start.keep) {
+    const MINUTE = 60_000;
+    let ours = null, old = !!worker.controller, newer = false, left = 0, calm = 0;
+    // just opened, or back after a while, and nothing touched yet: the moment to show a new version without disturbing anyone
+    const open = () => { calm = Date.now() + 10_000; };
+    const show = () => { if (newer && running && Date.now() < calm) location.reload(); };
+    open();
+    for (const touch of ["pointerdown", "keydown"]) addEventListener(touch, () => { calm = 0; }, true);
+    worker.addEventListener("controllerchange", () => {
+      newer = old; // the first one of all is this same version
+      old = true;
+      show();
+    });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) { left = Date.now(); return; }
+      if (Date.now() - left > 30 * MINUTE) open();
+      show();
+      if (Date.now() - left > MINUTE) ours?.update().catch(() => {});
+    });
+    const idle = (ms, then) => setTimeout(() => { if (!document.hidden) then(); }, ms);
+    addEventListener("load", () => idle(old ? 0 : 1500, async () => {
+      try {
+        ours = await worker.register(`${base}sw.js`, { scope: base, updateViaCache: "none" });
+        if (old) await ours.update();
+        if (!running) return;
+        if (kept) navigator.storage?.persist?.().catch(() => {});
+        // the scanner's 4 MB, for those who have an account and a phone, once the app has settled
+        await worker.ready;
+        if (navigator.maxTouchPoints && !navigator.connection?.saveData && store("localStorage", "pact-session")) idle(8000, () => worker.controller?.postMessage("scanner"));
+      } catch (e) { console.warn("offline copy", e); }
+    }));
   }
 }
 </script>
