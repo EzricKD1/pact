@@ -107,7 +107,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
     if (invited && store("localStorage", "pact-invited") !== code) { store("localStorage", "pact-invited", code); history.replaceState(null, "", `${base}join/${code}`); }
     else if (location.pathname === base) history.replaceState(null, "", base);
     $("guide").hidden = true;
-    for (const src of ["/pact/ios/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js","/pact/ios/_expo/static/js/web/__common-efb495f745dd226e9496918f19e0176a.js","/pact/ios/_expo/static/js/web/index-b51c4e38a519e76ee90db403a0980c79.js"]) { const s = document.createElement("script"); s.src = src; s.async = false; document.body.append(s); }
+    for (const src of ["/pact/ios/_expo/static/js/web/__expo-metro-runtime-a75cbb0a3bb0b930e7b6db73a09a7b53.js","/pact/ios/_expo/static/js/web/__common-527573e629a7ff60f6f59818e2b1bbf1.js","/pact/ios/_expo/static/js/web/index-2840a969944ee955e216f2581c2fd25c.js"]) { const s = document.createElement("script"); s.src = src; s.async = false; document.body.append(s); }
   };
   const apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   const kept = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
