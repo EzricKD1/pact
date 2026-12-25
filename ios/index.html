@@ -103,7 +103,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
 <script>
 {
   // the name of this version: site/sw.js looks for it
-  const build = "b87af188cda9", start = {"scripts":["/pact/ios/_expo/static/js/web/index-7b82213c7248eb6ad5f28c64a94242f7.js"],"fonts":["ArchivoWide-ExtraBold","ArchivoSemiWide-Bold","Geist_400Regular","Geist_500Medium","Geist_600SemiBold"],"api":"https://bxtpvygbibehlxtdeavp.supabase.co","keep":true};
+  const build = "61fbc3c487df", start = {"scripts":["/pact/ios/_expo/static/js/web/index-f7d089635934dcfa2a94354d59b99678.js"],"fonts":["ArchivoWide-ExtraBold","ArchivoSemiWide-Bold","Geist_400Regular","Geist_500Medium","Geist_600SemiBold"],"api":"https://bxtpvygbibehlxtdeavp.supabase.co","keep":true};
   const base = "/pact/ios/", ua = navigator.userAgent, $ = (id) => document.getElementById(id);
   const store = (kind, key, value) => { try { return value === undefined ? self[kind].getItem(key) : self[kind].setItem(key, value); } catch { return null; } };
   // light or dark as chosen in the app, before anything shows
@@ -117,7 +117,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
   const deep = handed || location.pathname !== base;
   // ?ABCD2345: the invitation is part of the address, so the home screen keeps it
   const code = deep ? "" : (location.search || location.hash).replace(/[^a-z0-9]/gi, "").toUpperCase();
-  const invited = code.length === 8;
+  const invited = code.length === 8 || code.length === 24; // the longer one opens a private group
   const apple = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   const kept = navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
 
@@ -147,7 +147,7 @@ input,textarea{-webkit-user-select:text;user-select:text}
   $("stuck").querySelector("button").onclick = () => location.reload();
   if (!apple || kept || deep || store("sessionStorage", "pact-here")) app();
   else {
-    if (invited) { history.replaceState(null, "", `${base}?${code}`); $("mine").hidden = false; $("mine").querySelector("b").textContent = `${code.slice(0, 4)}-${code.slice(4)}`; }
+    if (invited) { history.replaceState(null, "", `${base}?${code}`); $("mine").hidden = false; $("mine").querySelector("b").textContent = code.length === 8 ? `${code.slice(0, 4)}-${code.slice(4)}` : "groupe privé"; }
     $(/Instagram|FBAN|FBAV|FB_IAB|Snapchat|TikTok|musical_ly|BytedanceWebview|Discord/i.test(ua) ? "inside" : "add").hidden = false;
     $("boot").hidden = true;
     $("guide").hidden = false;
